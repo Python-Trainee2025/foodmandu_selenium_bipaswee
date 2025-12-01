@@ -1,9 +1,6 @@
 import logging
-import time
-
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
 
 from page_objects.homepom.home_page import HomePage
 from page_objects.loginpom.login_page import LoginPage
@@ -33,11 +30,23 @@ class BaseTest:
         self.driver = driver
         self.driver.maximize_window()
 
-
-
     def teardown_method(self):
         self.driver.quit()
 
     def open_url(self, url):
         self.driver.get(url)
 
+    def open_login_page(self):
+        self.driver.get("https://foodmandu.com/")
+        print("Page Title: ", self.driver.title)
+
+    def login_foodmandu(self):
+        self.driver.get("https://foodmandu.com/")
+        print("Page Title: ", self.driver.title)
+        homes = HomePage(self.driver)
+        homes.home_login()
+
+        login = LoginPage(self.driver)
+        login.login('loginproject03@gmail.com', 'foodmanduproject')
+        login.login_button()
+        print("Login Successful")

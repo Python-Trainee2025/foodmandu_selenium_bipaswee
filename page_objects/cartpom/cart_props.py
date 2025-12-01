@@ -11,3 +11,6 @@ class CartPageProperties(CartLocators):
 
     def add_to_bag(self):
         return self.driver.find_element(*CartLocators.ADD_TO_BAG)
+
+    def view_items(self):
+        return self.driver.find_element(*CartLocators.VIEW_ITEMS)

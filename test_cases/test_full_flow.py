@@ -3,6 +3,7 @@ import time
 from page_objects.cartpom.cart_page import CartPage
 from page_objects.homepom.home_page import HomePage
 from page_objects.loginpom.login_page import LoginPage
+from page_objects.restaurantspom import restaurant_page
 from page_objects.restaurantspom.restaurant_page import RestaurantPage
 from setup.basetest import BaseTest
 
@@ -10,20 +11,8 @@ from setup.basetest import BaseTest
 class TestFoodmandu(BaseTest):
 
     def test_flow(self):
-        self.driver.get("https://foodmandu.com/")
-        time.sleep(3)
-        print("Page Title: ", self.driver.title)
-
-        # home page
+        self.login_foodmandu()
         homes = HomePage(self.driver)
-        homes.home_login()
-
-        # login
-        login = LoginPage(self.driver)
-        login.login('loginproject03@gmail.com', 'foodmanduproject')
-        login.login_button()
-        print("Login Successful")
-
         #search
         homes.search_bar('Burger')
         homes.find_restaurant()
@@ -52,7 +41,11 @@ class TestFoodmandu(BaseTest):
         time.sleep(2)
         print("Item added to cart")
 
-
+        search_food.clear_search()
+        time.sleep(2)
+        search_food.search_food('Fries')
+        search_food.select_next_item()
+        add_to_cart.add_to_bag()
 
 
 
