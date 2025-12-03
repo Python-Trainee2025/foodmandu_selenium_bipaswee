@@ -13,12 +13,23 @@ class HomePage(HomePageProperties):
         self.driver.find_element(*HomePageProperties.HOME_LOGIN).click()
 
     def search_bar(self,search):
-        #self.driver.find_element(*HomePageProperties.SEARCH_BAR).send_keys(search)
-        search_box = WebDriverWait(self.driver, 20).until(
-            EC.presence_of_element_located(HomePageProperties.SEARCH_BAR)
-        )
+        wait = WebDriverWait(self.driver, 10)
+
+        # Always re-locate the element — prevents stale element error
+        search_box = wait.until(EC.presence_of_element_located(HomePageProperties.SEARCH_BAR))
+
+        # Extra protection: ensure clickable
+        search_box = wait.until(EC.element_to_be_clickable(HomePageProperties.SEARCH_BAR))
+
+        search_box.click()
         search_box.clear()
         search_box.send_keys(search)
+        #self.driver.find_element(*HomePageProperties.SEARCH_BAR).send_keys(search)
+        #search_box = WebDriverWait(self.driver, 20).until(
+            #EC.presence_of_element_located(HomePageProperties.SEARCH_BAR)
+        #)
+        #search_box.clear()
+        #search_box.send_keys(search)
 
     def find_restaurant(self):
         self.driver.find_element(*HomePageProperties.FIND_RESTAURANT).click()
@@ -36,3 +47,17 @@ class HomePage(HomePageProperties):
             EC.visibility_of_element_located(self.NO_RESULTS_MSG)
         )
         return msg.text
+
+    def search_input(self,search):
+        #self.driver.find_element(*HomePageProperties.SEARCH_BAR).send_keys(search)
+        search_inp = WebDriverWait(self.driver, 20).until(
+            EC.presence_of_element_located(HomePageProperties.SEARCH_INPUT)
+        )
+        search_inp.clear()
+        search_inp.send_keys(search)
+
+    def find_restaurants_again(self):
+        find_button = WebDriverWait(self.driver, 20).until(
+            EC.presence_of_element_located(HomePageProperties.FIND_RESTAURANTS)
+        )
+        find_button.click()

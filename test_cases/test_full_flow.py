@@ -1,3 +1,4 @@
+import logging
 import time
 
 from page_objects.cartpom.cart_page import CartPage
@@ -17,19 +18,19 @@ class TestFoodmandu(BaseTest):
         homes.search_bar('Burger')
         homes.find_restaurant()
         time.sleep(2)
-        print("Item searched")
+        logging.info("Item searched")
 
         #select restaurants
         select_restaurant=RestaurantPage(self.driver)
         select_restaurant.restaurants()
         time.sleep(2)
-        print("Restaurant selected")
+        logging.info("Restaurant selected")
 
         # search food
         search_food=RestaurantPage(self.driver)
         search_food.search_food('Bacon')
         time.sleep(2)
-        print("Food searched")
+        logging.info("Food searched")
 
         # add to cart
         search_food.select_item()
@@ -39,13 +40,17 @@ class TestFoodmandu(BaseTest):
         add_to_cart.notes('Extra Cheese')
         add_to_cart.add_to_bag()
         time.sleep(2)
-        print("Item added to cart")
+        logging.info("Item added to cart")
 
         search_food.clear_search()
         time.sleep(2)
         search_food.search_food('Fries')
         search_food.select_next_item()
         add_to_cart.add_to_bag()
+        logging.info("Another Item Added to Cart")
+
+        add_to_cart.cart_items()
+        add_to_cart.checkout_items()
 
 
 

@@ -49,4 +49,5 @@ class BaseTest:
         login = LoginPage(self.driver)
         login.login('loginproject03@gmail.com', 'foodmanduproject')
         login.login_button()
-        print("Login Successful")
+        logging.info("Login Successful")
+

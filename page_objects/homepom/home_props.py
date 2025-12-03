@@ -18,4 +18,8 @@ class HomePageProperties(HomeLocators):
     def find_restaurant(self):
         return self.driver.find_element(*HomeLocators.FIND_RESTAURANT)
 
+    def search_input(self):
+        return self.driver.find_element(*HomeLocators.SEARCH_INPUT)
 
+    def find_restaurants(self):
+        return self.driver.find_element(*HomeLocators.FIND_RESTAURANTS)
